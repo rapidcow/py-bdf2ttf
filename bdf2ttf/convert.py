@@ -1,15 +1,26 @@
 """Convert bitmap fonts into TTF format."""
 
 import argparse
+import os
 import sys
 
 import bdflib.reader
+
+if sys.stderr.isatty() and os.getenv('TERM', 'dumb').lower() != 'dumb':
+    SFG1 = "\033[31m"
+    SFG3 = "\033[33m"
+    SGR0 = "\033[0m"
+else:
+    SFG1 = ""
+    SFG3 = ""
+    SGR0 = ""
+
 try:
     import fontforge
 except ImportError as e:
-    print("\033[1;31mCould not import fontforge!\nMake sure the FontForge"
-            " Python extension is properly installed.\033[0m",
-            file=sys.stderr)
+    print("{}Could not import fontforge!\nMake sure the FontForge"
+            " Python extension is properly installed.{}"
+          .format(SFG1, SGR0), file=sys.stderr)
     raise e
 
 # Map BDF properties to fontforge settings
