@@ -34,7 +34,10 @@ def map_attributes(bdf, font):
     }
 
     for attr_name in attr_map:
-        attr_value = bdf[attr_name]
+        try:
+            attr_value = bdf[attr_name]
+        except KeyError:
+            attr_value = None
         if attr_value is not None:
             if isinstance(attr_value, bytes):
                 attr_value = attr_value.decode()
