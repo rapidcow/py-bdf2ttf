@@ -108,7 +108,9 @@ def convert_bdf(infile, outfile=None, feature_file=None):
 
     ascent = int(bdf[b'FONT_ASCENT'])
     descent = int(bdf[b'FONT_DESCENT'])
-    assert (ascent + descent) == font_size
+    if not (ascent + descent == font_size):
+        print("{}W:{} font ascent + descent does not equal font size? ({} + {} != {})"
+              .format(SFG3, SGR0, ascent, descent, font_size), file=sys.stderr)
 
     # pixel_size is the distance between pseudo-pixels in our outline font, in em
     # coordinates. Make sure it divides evenly into final em size.
@@ -118,7 +120,9 @@ def convert_bdf(infile, outfile=None, feature_file=None):
     # Apply metrics to the font
     font.ascent = ascent * pixel_size
     font.descent = descent * pixel_size
-    assert font.em == em_size
+    if not (font.em == em_size):
+        print("{}W:{} font em does not equal computed em? ({} != {})"
+              .format(SFG3, SGR0, font.em, em_size), file=sys.stderr)
 
     trace_outlines(bdf, font, pixel_size)
 
